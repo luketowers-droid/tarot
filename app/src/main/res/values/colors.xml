@@ -1,0 +1,9 @@
+<resources>
+    <color name="mystic_black">#0D0805</color>
+    <color name="mystic_gold">#E5A93C</color>
+    <color name="mystic_orange">#C25E03</color>
+    <color name="mystic_parchment">#E6D7C3</color>
+    <color name="mystic_brown">#2B170B</color>
+    <color name="mystic_brown_border">#733C16</color>
+    <color name="mystic_surface">#1A0E05</color>
+</resources>

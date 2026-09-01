@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">Elsea Tarot</string>
+    <string name="title_author">Elsea Lake\'s</string>
+    <string name="title_main">Psychic Tarot Test</string>
+    <string name="welcome_seeker">Welcome, Seeker. The veil is thin today. Let us test your connection to the energies beyond.</string>
+    <string name="deck_classic">Classic Deck</string>
+    <string name="deck_enhanced">Enhanced Deck</string>
+    <string name="diff_easy">Easy (2 Cards)</string>
+    <string name="diff_medium">Medium (5 Cards)</string>
+    <string name="diff_hard">Hard (22 Cards)</string>
+    <string name="ready_btn">I\'m Ready</string>
+    <string name="focus_mind">Focus your mind and make your selection</string>
+    <string name="piercing_veil">Piercing the veil…</string>
+    <string name="continue_btn">Continue</string>
+    <string name="test_again">Test Again</string>
+    <string name="codex_title">Major Arcana Codex</string>
+    <string name="reading_complete">The Reading is Complete</string>
+    <string name="spiritual_resonance">Spiritual Resonance: %1$d / %2$d</string>
+    <string name="your_readings">Your Readings</string>
+</resources>
