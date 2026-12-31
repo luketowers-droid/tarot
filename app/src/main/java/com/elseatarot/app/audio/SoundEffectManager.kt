@@ -2,38 +2,50 @@ package com.elseatarot.app.audio
 
 import android.content.Context
 import android.media.AudioAttributes
+import android.media.MediaPlayer
 import android.media.SoundPool
-import android.util.Log
 import com.elseatarot.app.R
 
 class SoundEffectManager(context: Context) {
 
+    private val appContext = context.applicationContext
+    private val audioAttributes = AudioAttributes.Builder()
+        .setUsage(AudioAttributes.USAGE_GAME)
+        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+        .build()
+
     private val soundPool: SoundPool
-    private val revealSoundId: Int
     private val successSoundId: Int
     private val failSoundId: Int
+    private var revealPlayer: MediaPlayer? = null
 
     var isMuted: Boolean = false
 
     init {
-        val audioAttributes = AudioAttributes.Builder()
-            .setUsage(AudioAttributes.USAGE_GAME)
-            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-            .build()
-
         soundPool = SoundPool.Builder()
             .setMaxStreams(4)
             .setAudioAttributes(audioAttributes)
             .build()
 
-        revealSoundId = soundPool.load(context, R.raw.reveal, 1)
-        successSoundId = soundPool.load(context, R.raw.success, 1)
-        failSoundId = soundPool.load(context, R.raw.fail, 1)
+        successSoundId = soundPool.load(appContext, R.raw.success, 1)
+        failSoundId = soundPool.load(appContext, R.raw.fail, 1)
     }
 
     fun playReveal() {
-        if (!isMuted) {
-            soundPool.play(revealSoundId, 0.9f, 0.9f, 1, 0, 1.0f)
+        if (isMuted) return
+
+        // Use MediaPlayer for the longer reveal clip so it never hits SoundPool's 1 MB PCM buffer cap
+        releaseRevealPlayer()
+        revealPlayer = MediaPlayer.create(appContext, R.raw.reveal)?.apply {
+            setAudioAttributes(audioAttributes)
+            setVolume(0.9f, 0.9f)
+            setOnCompletionListener { player ->
+                player.release()
+                if (revealPlayer === player) {
+                    revealPlayer = null
+                }
+            }
+            start()
         }
     }
 
@@ -49,7 +61,19 @@ class SoundEffectManager(context: Context) {
         }
     }
 
+    private fun releaseRevealPlayer() {
+        revealPlayer?.run {
+            try {
+                if (isPlaying) stop()
+            } catch (_: IllegalStateException) {
+            }
+            release()
+        }
+        revealPlayer = null
+    }
+
     fun release() {
+        releaseRevealPlayer()
         soundPool.release()
     }
 }

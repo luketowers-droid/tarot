@@ -256,7 +256,7 @@ private fun CardDetailDialog(
             Spacer(modifier = Modifier.height(16.dp))
 
             OccultButton(
-                text = "CLOSE CODEX",
+                text = "CLOSE",
                 onClick = onDismiss,
                 modifier = Modifier.fillMaxWidth(),
                 height = 44.dp,
