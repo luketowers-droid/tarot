@@ -38,12 +38,3 @@ sealed interface TarotUiEvent {
     data object ToggleSound : TarotUiEvent
     data object ToggleHaptics : TarotUiEvent
 }
-
-sealed interface TarotUiEffect {
-    data object SoundReveal : TarotUiEffect
-    data object SoundSuccess : TarotUiEffect
-    data object SoundFail : TarotUiEffect
-    data object HapticClick : TarotUiEffect
-    data class HapticAura(val isCorrect: Boolean) : TarotUiEffect
-    data object HapticVeilPiercing : TarotUiEffect
-}

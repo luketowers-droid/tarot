@@ -19,6 +19,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.elseatarot.app.domain.model.GameState
+import com.elseatarot.app.ui.components.MysticalBackground
 import com.elseatarot.app.ui.components.OccultButton
 import com.elseatarot.app.ui.components.OccultGlassCard
 import com.elseatarot.app.ui.components.TarotCardView
@@ -37,7 +38,8 @@ fun ResultScreen(
     val scrollState = rememberScrollState()
     var showButton by remember { mutableStateOf(false) }
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(resultState) {
+        showButton = false
         delay(600)
         showButton = true
     }
@@ -158,6 +160,7 @@ private fun ResultScreenPreview() {
             ResultScreen(
                 state = TarotUiState(),
                 resultState = GameState.RoundResult(
+                    round = 1,
                     guessedCard = card,
                     targetCard = card,
                     isCorrect = true

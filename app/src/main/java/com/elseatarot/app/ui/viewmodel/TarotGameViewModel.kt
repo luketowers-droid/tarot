@@ -25,6 +25,7 @@ class TarotGameViewModel(
     val uiState: StateFlow<TarotUiState> = _uiState.asStateFlow()
 
     private var revealSequenceJob: Job? = null
+    private var codexReturnState: GameState = GameState.Start
 
     fun onEvent(event: TarotUiEvent) {
         when (event) {
@@ -54,6 +55,8 @@ class TarotGameViewModel(
     }
 
     private fun startGame(difficulty: Difficulty) {
+        revealSequenceJob?.cancel()
+        revealSequenceJob = null
         hapticController?.click()
         _uiState.update {
             it.copy(
@@ -105,6 +108,8 @@ class TarotGameViewModel(
         // 1. Aura glow flash and tactile vibration
         hapticController?.pulseAura(isCorrect)
 
+        val roundNumber = currentState.currentRound
+
         revealSequenceJob?.cancel()
         revealSequenceJob = viewModelScope.launch {
             // 2. Pause 700ms so the seeker can admire the aura glow
@@ -113,6 +118,7 @@ class TarotGameViewModel(
             _uiState.update {
                 it.copy(
                     gameState = GameState.Revealing(
+                        round = roundNumber,
                         guessedCard = card,
                         targetCard = target,
                         isCorrect = isCorrect
@@ -133,33 +139,30 @@ class TarotGameViewModel(
             // 5. Dissolve runs for 2000ms
             delay(2000)
 
-            _uiState.update { it.copy(maskAnimationState = MaskAnimationState.REVEALED) }
-
-            // 6. Record in game history & update score
-            val newHistoryItem = GameHistoryItem(
-                round = currentState.currentRound,
-                guessedCard = card,
-                actualCard = target,
-                isCorrect = isCorrect
-            )
-            val updatedHistory = currentState.gameHistory + newHistoryItem
-            val updatedScore = if (isCorrect) currentState.score + 1 else currentState.score
-
+            // 6. Record in game history & update score atomically from current state
             if (isCorrect) {
                 soundEffectManager?.playSuccess()
             } else {
                 soundEffectManager?.playFail()
             }
 
-            _uiState.update {
-                it.copy(
+            _uiState.update { latest ->
+                val newHistoryItem = GameHistoryItem(
+                    round = latest.currentRound,
+                    guessedCard = card,
+                    actualCard = target,
+                    isCorrect = isCorrect
+                )
+                latest.copy(
+                    maskAnimationState = MaskAnimationState.REVEALED,
                     gameState = GameState.RoundResult(
+                        round = latest.currentRound,
                         guessedCard = card,
                         targetCard = target,
                         isCorrect = isCorrect
                     ),
-                    score = updatedScore,
-                    gameHistory = updatedHistory
+                    score = if (isCorrect) latest.score + 1 else latest.score,
+                    gameHistory = latest.gameHistory + newHistoryItem
                 )
             }
         }
@@ -178,6 +181,9 @@ class TarotGameViewModel(
     }
 
     private fun restartGame() {
+        revealSequenceJob?.cancel()
+        revealSequenceJob = null
+        codexReturnState = GameState.Start
         hapticController?.click()
         _uiState.update {
             it.copy(
@@ -190,6 +196,13 @@ class TarotGameViewModel(
     }
 
     private fun onOpenCodex() {
+        revealSequenceJob?.cancel()
+        revealSequenceJob = null
+        codexReturnState = if (_uiState.value.gameState == GameState.Summary) {
+            GameState.Summary
+        } else {
+            GameState.Start
+        }
         hapticController?.click()
         _uiState.update { it.copy(gameState = GameState.Codex, inspectedCardForCodex = null) }
     }
@@ -201,7 +214,9 @@ class TarotGameViewModel(
 
     private fun onCloseCodex() {
         hapticController?.click()
-        _uiState.update { it.copy(gameState = GameState.Start, inspectedCardForCodex = null) }
+        val returnTo = codexReturnState
+        codexReturnState = GameState.Start
+        _uiState.update { it.copy(gameState = returnTo, inspectedCardForCodex = null) }
     }
 
     private fun onToggleSound() {
@@ -218,6 +233,7 @@ class TarotGameViewModel(
 
     override fun onCleared() {
         super.onCleared()
+        revealSequenceJob?.cancel()
         soundEffectManager?.release()
     }
 }

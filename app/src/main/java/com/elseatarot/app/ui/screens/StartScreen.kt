@@ -1,8 +1,5 @@
 package com.elseatarot.app.ui.screens
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -12,10 +9,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeMute
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.Vibration
-import androidx.compose.material.icons.filled.VolumeMute
-import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -36,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.elseatarot.app.domain.model.Difficulty
 import com.elseatarot.app.domain.model.TarotDeckType
+import com.elseatarot.app.ui.components.MysticalBackground
 import com.elseatarot.app.ui.components.OccultButton
 import com.elseatarot.app.ui.components.OccultGlassCard
 import com.elseatarot.app.ui.theme.*
@@ -54,7 +52,7 @@ fun StartScreen(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(scrollState)
-            .padding(horizontal = 20.dp, vertical = 32.dp),
+            .padding(horizontal = 18.dp, vertical = 14.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         // Top Bar Settings & Codex Button
@@ -108,7 +106,7 @@ fun StartScreen(
                         )
                 ) {
                     Icon(
-                        imageVector = if (state.isSoundEnabled) Icons.Default.VolumeUp else Icons.Default.VolumeMute,
+                        imageVector = if (state.isSoundEnabled) Icons.AutoMirrored.Filled.VolumeUp else Icons.AutoMirrored.Filled.VolumeMute,
                         contentDescription = "Toggle Audio",
                         tint = if (state.isSoundEnabled) MysticGold else MysticParchmentMuted
                     )
@@ -116,7 +114,7 @@ fun StartScreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(14.dp))
 
         // Hero Card Glass Container
         OccultGlassCard(
@@ -126,11 +124,11 @@ fun StartScreen(
             Text(
                 text = "Elsea Lake's",
                 color = MysticParchment,
-                fontSize = 44.sp,
+                fontSize = 38.sp,
                 fontFamily = FontFamily.Cursive,
                 fontStyle = FontStyle.Italic,
                 textAlign = TextAlign.Center,
-                lineHeight = 42.sp
+                lineHeight = 38.sp
             )
 
             Spacer(modifier = Modifier.height(2.dp))
@@ -139,37 +137,37 @@ fun StartScreen(
             Text(
                 text = "PSYCHIC TAROT TEST",
                 color = MysticEmber,
-                fontSize = 24.sp,
+                fontSize = 22.sp,
                 fontFamily = SerifFontFamily,
                 fontWeight = FontWeight.Bold,
-                letterSpacing = 2.sp,
+                letterSpacing = 1.8.sp,
                 textAlign = TextAlign.Center
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
             Text(
                 text = "Welcome, Seeker. The veil is thin today. Let us test your connection to the energies beyond.",
                 color = MysticParchmentMuted,
-                fontSize = 14.sp,
+                fontSize = 13.sp,
                 fontFamily = SerifFontFamily,
                 textAlign = TextAlign.Center,
-                lineHeight = 21.sp
+                lineHeight = 19.sp
             )
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
             // Deck Selector (Classic vs Enhanced)
             Text(
                 text = "SELECT YOUR TAROT DECK",
                 color = MysticGold,
-                fontSize = 13.sp,
+                fontSize = 12.sp,
                 fontFamily = SerifFontFamily,
                 fontWeight = FontWeight.SemiBold,
                 letterSpacing = 1.2.sp
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -188,7 +186,7 @@ fun StartScreen(
                                 shape = RoundedCornerShape(10.dp)
                             )
                             .clickable { onEvent(TarotUiEvent.SelectDeck(deck)) }
-                            .padding(vertical = 12.dp, horizontal = 8.dp),
+                            .padding(vertical = 10.dp, horizontal = 8.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -204,12 +202,12 @@ fun StartScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
             // Deck Back Live Preview & Subtitle
             Box(
                 modifier = Modifier
-                    .width(90.dp)
+                    .width(70.dp)
                     .aspectRatio(0.58f)
                     .shadow(8.dp, RoundedCornerShape(6.dp))
                     .clip(RoundedCornerShape(6.dp))
@@ -223,33 +221,33 @@ fun StartScreen(
                 )
             }
 
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(4.dp))
 
             Text(
                 text = state.deckType.subtitle,
                 color = MysticParchmentMuted,
-                fontSize = 12.sp,
+                fontSize = 11.sp,
                 fontFamily = SerifFontFamily,
                 textAlign = TextAlign.Center
             )
 
-            Spacer(modifier = Modifier.height(28.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
             // Difficulty Options
             Text(
                 text = "CHOOSE SCRYING DIFFICULTY",
                 color = MysticGold,
-                fontSize = 13.sp,
+                fontSize = 12.sp,
                 fontFamily = SerifFontFamily,
                 fontWeight = FontWeight.SemiBold,
                 letterSpacing = 1.2.sp
             )
 
-            Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
             Column(
                 modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Difficulty.entries.forEach { diff ->
                     val isCurrent = state.difficulty == diff
@@ -272,7 +270,7 @@ fun StartScreen(
                                 shape = RoundedCornerShape(10.dp)
                             )
                             .clickable { onEvent(TarotUiEvent.SelectDifficulty(diff)) }
-                            .padding(14.dp)
+                            .padding(horizontal = 12.dp, vertical = 10.dp)
                     ) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -283,7 +281,7 @@ fun StartScreen(
                                 Text(
                                     text = diff.title,
                                     color = if (isCurrent) MysticGold else MysticParchment,
-                                    fontSize = 16.sp,
+                                    fontSize = 15.sp,
                                     fontFamily = SerifFontFamily,
                                     fontWeight = FontWeight.Bold
                                 )
@@ -291,9 +289,9 @@ fun StartScreen(
                                 Text(
                                     text = diff.description,
                                     color = MysticParchmentMuted,
-                                    fontSize = 12.sp,
+                                    fontSize = 11.sp,
                                     fontFamily = SerifFontFamily,
-                                    lineHeight = 16.sp
+                                    lineHeight = 15.sp
                                 )
                             }
                             Spacer(modifier = Modifier.width(8.dp))
@@ -317,15 +315,15 @@ fun StartScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(28.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
             // Start Game CTA Button
             OccultButton(
                 text = "COMMENCE DIVINATION",
                 onClick = { onEvent(TarotUiEvent.StartGame(state.difficulty)) },
                 modifier = Modifier.fillMaxWidth(),
-                height = 54.dp,
-                fontSize = 17.sp,
+                height = 50.dp,
+                fontSize = 16.sp,
                 isActive = true
             )
         }

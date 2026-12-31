@@ -17,6 +17,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.elseatarot.app.domain.model.Difficulty
+import com.elseatarot.app.ui.components.MysticalBackground
 import com.elseatarot.app.ui.components.OccultGlassCard
 import com.elseatarot.app.ui.components.TarotCardView
 import com.elseatarot.app.ui.theme.*

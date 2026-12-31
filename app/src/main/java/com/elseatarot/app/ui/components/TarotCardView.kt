@@ -62,19 +62,18 @@ fun TarotCardView(
     }
 
     Column(
-        modifier = modifier
-            .scale(pressScale)
-            .auraGlow(
-                isCorrect = isCorrect,
-                isSelected = isSelected,
-                cornerRadius = cornerRadius
-            ),
+        modifier = modifier.scale(pressScale),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(0.58f)
+                .auraGlow(
+                    isCorrect = isCorrect,
+                    isSelected = isSelected,
+                    cornerRadius = cornerRadius
+                )
                 .shadow(
                     elevation = if (isSelected) 14.dp else elevation,
                     shape = RoundedCornerShape(cornerRadius),
